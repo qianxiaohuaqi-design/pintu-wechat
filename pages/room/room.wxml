@@ -1,5 +1,5 @@
 <view class="container">
-  <image class="bg-image" src="../../images/login/background.png" mode="aspectFill"></image>
+  <image class="bg-image" src="/images/register/hd_bg.png" mode="aspectFill"></image>
   
   <view class="nav-bar">
     <view class="back-btn" bindtap="goBack">
@@ -15,7 +15,7 @@
     <view class="players-container">
       <!-- 房主 -->
       <view class="player-box">
-        <image class="avatar" src="{{host.avatarUrl || '../../images/login/用户.png'}}"></image>
+        <image class="avatar" src="{{host.avatarUrl || '/images/register/人物.png'}}"></image>
         <view class="nickname">{{host.nickname}}</view>
         <view class="role host">房主</view>
       </view>
@@ -25,7 +25,7 @@
       <!-- 挑战者 -->
       <view class="player-box {{!guest ? 'empty' : ''}}">
         <block wx:if="{{guest}}">
-          <image class="avatar" src="{{guest.avatarUrl || '../../images/login/用户.png'}}"></image>
+          <image class="avatar" src="{{guest.avatarUrl || '/images/register/人物.png'}}"></image>
           <view class="nickname">{{guest.nickname}}</view>
           <view class="role guest">挑战者</view>
         </block>
