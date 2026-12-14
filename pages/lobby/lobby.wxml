@@ -1,0 +1,96 @@
+<image class="global-bg" src="/images/register/hd_bg.png" mode="aspectFill"></image>
+
+<view class="container">
+  <view class="top-nav">
+    <view class="back-btn" bindtap="goBack">⬅</view>
+  </view>
+  
+  <view class="logo-text-small">游戏设置</view>
+
+  <view class="section-title"><text class="light-flower">✿</text> 选择模式 <text class="light-flower">✿</text></view>
+  <view class="mode-row">
+    <view class="mode-card {{mode === 'casual' ? 'active pink-card' : 'pink-card'}}" bindtap="selectMode" data-mode="casual">
+      <view class="icon">☕</view>
+      <view class="name">休闲模式</view>
+      <view class="desc">轻松休闲，随时畅玩</view>
+      <view class="check" wx:if="{{mode === 'casual'}}">✔</view>
+    </view>
+    <view class="mode-card {{mode === 'challenge' ? 'active purple-card' : 'purple-card'}}" bindtap="selectMode" data-mode="challenge">
+      <view class="icon">🏆</view>
+      <view class="name">挑战模式</view>
+      <view class="desc">争分夺秒，挑战极限</view>
+      <view class="check" wx:if="{{mode === 'challenge'}}">✔</view>
+    </view>
+  </view>
+
+  <view class="section-title"><text class="light-flower">✿</text> 选择难度 <text class="light-flower">✿</text></view>
+  <view class="diff-row">
+    <view class="diff-btn {{difficulty === 3 ? 'active' : ''}}" bindtap="selectDifficulty" data-diff="3">
+      <view class="b">3x3</view><view class="small">简单</view>
+    </view>
+    <view class="diff-btn {{difficulty === 4 ? 'active' : ''}}" bindtap="selectDifficulty" data-diff="4">
+      <view class="b">4x4</view><view class="small">中等</view>
+    </view>
+    <view class="diff-btn {{difficulty === 5 ? 'active' : ''}}" bindtap="selectDifficulty" data-diff="5">
+      <view class="b">5x5</view><view class="small">困难</view>
+    </view>
+  </view>
+
+  <view class="section-title"><text class="light-flower">✿</text> 选择图片 <text class="light-flower">✿</text></view>
+  <view class="image-select-row" bindtap="showImageModal">
+    <view class="left"><image class="pic-icon-img" src="../../images/new/sprite_2.png" mode="aspectFit"></image> 默认图库</view>
+    <view class="right">更换图片 ></view>
+  </view>
+
+  <view class="action-buttons-column">
+    <button class="btn-orange btn-full" hover-class="btn-hover" bindtap="createBattleRoom">⚔️ 创建对战房间</button>
+    <view class="action-buttons-row">
+      <button class="btn-blue btn-half-row" hover-class="btn-hover" bindtap="goLeaderboard">排行榜</button>
+      <button class="btn-green btn-half-row" hover-class="btn-hover" bindtap="startGame">单机开始</button>
+    </view>
+  </view>
+</view>
+
+<!-- Image Selection Modal -->
+<view class="modal-mask {{showModal ? 'show' : ''}}" bindtap="hideImageModal">
+  <view class="modal-content" catchtap="stopProp">
+    <view class="modal-close" bindtap="hideImageModal">✕</view>
+    <view class="modal-title"><text class="light-flower">✿</text> 选择图片 <text class="light-flower">✿</text></view>
+    
+    <view class="tabs">
+      <view class="tab {{currentTab === 'system' ? 'active' : ''}}" bindtap="switchTab" data-tab="system">系统图片</view>
+      <view class="tab {{currentTab === 'custom' ? 'active' : ''}}" bindtap="switchTab" data-tab="custom">我的图片</view>
+    </view>
+
+    <block wx:if="{{currentTab === 'system'}}">
+      <view class="sub-tabs">
+        <view class="sub-tab {{category === 'cat' ? 'active' : ''}}" bindtap="switchCategory" data-cat="cat">🐱 小猫</view>
+        <view class="sub-tab {{category === 'dog' ? 'active' : ''}}" bindtap="switchCategory" data-cat="dog">🐶 小狗</view>
+        <view class="sub-tab {{category === 'emoji' ? 'active' : ''}}" bindtap="switchCategory" data-cat="emoji">😊 表情包</view>
+      </view>
+
+      <scroll-view scroll-y class="image-grid">
+        <view class="img-item {{selectedImageIdx === index ? 'selected' : ''}}" wx:for="{{imagePaths[category]}}" wx:key="*this" bindtap="selectImage" data-idx="{{index}}">
+          <image src="{{item}}" class="img-preview" mode="aspectFill"></image>
+          <view class="check-circle" wx:if="{{selectedImageIdx === index}}">✔</view>
+        </view>
+      </scroll-view>
+    </block>
+
+    <block wx:if="{{currentTab === 'custom'}}">
+      <view class="custom-image-area" bindtap="chooseCustomImage">
+        <view class="upload-btn" wx:if="{{!customImageUrl}}">
+          <view style="font-size: 80rpx; color: #ffb8cf;">+</view>
+          <view style="font-size: 28rpx; color: #ec4981; margin-top: 20rpx;">点击选择本地图片</view>
+        </view>
+        <image wx:else src="{{customImageUrl}}" class="custom-preview" mode="aspectFit"></image>
+        <view class="reselect-text" wx:if="{{customImageUrl}}">点击重新选择</view>
+      </view>
+    </block>
+
+    <view class="modal-actions">
+      <button class="btn-pink btn-half" style="background: #ffd5e5; color: #ec4981; box-shadow: none;" hover-class="btn-hover" bindtap="hideImageModal">取消</button>
+      <button class="btn-pink btn-half" hover-class="btn-hover" bindtap="confirmImage">确定</button>
+    </view>
+  </view>
+</view>

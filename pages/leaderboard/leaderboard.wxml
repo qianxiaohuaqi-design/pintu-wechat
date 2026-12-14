@@ -1,0 +1,45 @@
+<image class="global-bg" src="/images/register/hd_bg.png" mode="aspectFill"></image>
+
+<view class="container">
+  <view class="top-nav">
+    <view class="back-btn" bindtap="goBack">⬅</view>
+    <view class="logo-text-small">排行榜</view>
+    <view class="spacer"></view>
+  </view>
+
+  <view class="diff-tabs">
+    <view class="tab {{currentDiff === 3 ? 'active' : ''}}" bindtap="switchDiff" data-diff="3">3x3 简单</view>
+    <view class="tab {{currentDiff === 4 ? 'active' : ''}}" bindtap="switchDiff" data-diff="4">4x4 中等</view>
+    <view class="tab {{currentDiff === 5 ? 'active' : ''}}" bindtap="switchDiff" data-diff="5">5x5 困难</view>
+  </view>
+
+  <view class="leaderboard-panel panel">
+    <scroll-view scroll-y class="list-scroll" show-scrollbar="{{false}}" enhanced="{{true}}">
+      <!-- Top 3 Styling -->
+      <view class="list-item top-3" wx:for="{{rankList}}" wx:key="index" wx:if="{{index < 3}}">
+        <view class="rank-badge rank-{{index + 1}}">{{index === 0 ? '🥇' : (index === 1 ? '🥈' : '🥉')}}</view>
+        <image class="avatar" src="{{item.avatarUrl || 'https://api.dicebear.com/7.x/adventurer/svg?seed=' + item.name}}"></image>
+        <view class="name-info">
+          <view class="name">{{item.name}}</view>
+          <view class="step-count">使用步数: {{item.steps}}</view>
+        </view>
+        <view class="shortest-time">{{item.timeStr}}</view>
+      </view>
+
+      <!-- Others -->
+      <view class="list-item" wx:for="{{rankList}}" wx:key="index" wx:if="{{index >= 3}}">
+        <view class="rank-num">{{index + 1}}</view>
+        <image class="avatar" src="{{item.avatarUrl || 'https://api.dicebear.com/7.x/adventurer/svg?seed=' + item.name}}"></image>
+        <view class="name-info">
+          <view class="name">{{item.name}}</view>
+          <view class="step-count">使用步数: {{item.steps}}</view>
+        </view>
+        <view class="shortest-time">{{item.timeStr}}</view>
+      </view>
+      
+      <view wx:if="{{rankList.length === 0}}" class="empty-state">
+        暂无排名记录，快去挑战吧！
+      </view>
+    </scroll-view>
+  </view>
+</view>

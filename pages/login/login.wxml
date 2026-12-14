@@ -1,0 +1,34 @@
+<image class="global-bg" src="/images/register/hd_bg.png" mode="aspectFill"></image>
+<view class="page-bg">
+  <view class="frame-container">
+    <image class="title-image" src="/images/new/logo.png" mode="widthFix"></image>
+
+    <!-- 微信官方标准的头像昵称填写区域（个人名片卡） -->
+    <view class="profile-setup-box">
+      
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" hover-class="avatar-hover">
+        <view class="avatar-circle">
+          <image class="avatar-img {{avatarUrl ? 'has-avatar' : 'no-avatar'}}" src="{{avatarUrl || '/images/register/人物.png'}}" mode="{{avatarUrl ? 'aspectFill' : 'aspectFit'}}"></image>
+        </view>
+        <view class="avatar-hint" wx:if="{{!avatarUrl}}">点击设置头像</view>
+      </button>
+
+      <view class="nickname-wrapper">
+        <view class="nickname-label">游戏昵称</view>
+        <input type="nickname" class="nickname-input" placeholder="点击获取微信昵称" bindinput="onInputNickname" bindchange="onInputNickname" bindblur="onInputNickname" value="{{nickname}}" />
+      </view>
+    </view>
+
+    <button class="btn-start" hover-class="btn-hover" bindtap="onStartGame">
+      开始游戏
+    </button>
+
+    <!-- 游客体验按钮（用于过审） -->
+    <view class="guest-login-wrapper">
+      <button class="btn-guest" hover-class="btn-guest-hover" bindtap="onGuestLogin">
+        游客登陆
+      </button>
+      <view class="guest-hint">暂不登录，先去体验</view>
+    </view>
+  </view>
+</view>

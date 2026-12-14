@@ -1,0 +1,147 @@
+.container {
+  padding-top: 100rpx;
+}
+
+.top-nav {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.back-btn {
+  width: 90rpx;
+  height: 60rpx;
+  background: #ec4981;
+  color: #fff;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  font-weight: bold;
+  box-shadow: 0 6rpx 0 #c2295d;
+}
+
+.spacer {
+  width: 80rpx;
+}
+
+.logo-text-small {
+  font-size: 70rpx;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 6rpx 0 #d8628b, 0 0 10rpx rgba(216, 98, 139, 0.5);
+  letter-spacing: 4rpx;
+}
+
+.diff-tabs {
+  display: flex;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 30rpx;
+  padding: 10rpx;
+  margin-bottom: 30rpx;
+}
+
+.diff-tabs .tab {
+  flex: 1;
+  text-align: center;
+  padding: 15rpx 0;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #b85b78;
+}
+
+.diff-tabs .tab.active {
+  background: #ff82ad;
+  color: #fff;
+}
+
+.leaderboard-panel {
+  width: 100%;
+  padding: 20rpx;
+  box-sizing: border-box;
+  height: 65vh;
+}
+
+.list-scroll {
+  height: 100%;
+}
+
+.list-scroll ::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(255, 156, 189, 0.2);
+}
+
+.list-item.top-3 {
+  background: linear-gradient(135deg, #fff2f6, #ffe3ec);
+  border: 4rpx solid #ff9cbd;
+}
+
+.rank-badge {
+  font-size: 50rpx;
+  width: 60rpx;
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.rank-num {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #a8949c;
+  width: 60rpx;
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #ffd5e5;
+  margin-right: 20rpx;
+}
+
+.name-info {
+  flex: 1;
+}
+
+.name-info .name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #b85b78;
+  margin-bottom: 4rpx;
+}
+
+.name-info .step-count {
+  font-size: 24rpx;
+  color: #a8949c;
+}
+
+.shortest-time {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #ec4981;
+}
+
+.empty-state {
+  text-align: center;
+  color: #a8949c;
+  padding: 60rpx 0;
+  font-size: 28rpx;
+}

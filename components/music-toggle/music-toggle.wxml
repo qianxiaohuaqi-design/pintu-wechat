@@ -1,0 +1,3 @@
+<view class="music-toggle {{isMuted ? 'muted' : ''}}" style="top: {{topPos}}px;" bindtap="onToggle">
+  {{isMuted ? '🔇' : '🔊'}}
+</view>

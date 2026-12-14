@@ -1,0 +1,209 @@
+page {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  --pink-light: #ffd5e5;
+  --pink-main: #ff9cbd;
+  --pink-dark: #d8628b;
+  --text-main: #b85b78;
+  --text-gray: #a8949c;
+}
+
+view, text, scroll-view, input, button, image {
+  box-sizing: border-box;
+}
+
+page {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-main);
+  background-color: #ffd5e5; /* Fallback */
+}
+
+/* 全局背景图，将在每个页面的 WXML 中放置 <image class="global-bg" /> */
+.global-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -999;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- 字体 --- */
+.title-img {
+  width: 480rpx;
+  height: 200rpx; /* 根据实际 Logo 调整 */
+  margin-top: 60rpx;
+  margin-bottom: 60rpx;
+}
+
+.h2 {
+  font-size: 44rpx;
+  font-weight: 900;
+  color: var(--text-main);
+  text-align: center;
+}
+
+/* --- 卡片面板 --- */
+.panel {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 40rpx;
+  padding: 40rpx;
+  box-shadow: 0 16rpx 40rpx rgba(255, 156, 189, 0.3);
+  border: 4rpx solid #fff;
+}
+
+/* --- 按钮 (果冻 3D 风格) --- */
+button {
+  width: 100%;
+  min-height: 96rpx;
+  border-radius: 24rpx;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 900;
+  letter-spacing: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin: 20rpx 0;
+  transition: all 0.1s ease;
+}
+
+button::after {
+  display: none; /* 去除微信自带边框 */
+}
+
+.btn-hover {
+  transform: translateY(6rpx);
+}
+
+/* 绿色按钮 */
+.btn-green {
+  background: linear-gradient(to bottom, #89d841, #5fbd18);
+  box-shadow: 0 10rpx 0 #469b0d, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+.btn-green.btn-hover {
+  box-shadow: 0 4rpx 0 #469b0d, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+
+/* 橙色按钮 */
+.btn-orange {
+  background: linear-gradient(to bottom, #ffac38, #f08113);
+  box-shadow: 0 10rpx 0 #cc6809, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+.btn-orange.btn-hover {
+  box-shadow: 0 4rpx 0 #cc6809, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+
+/* 粉色按钮 */
+.btn-pink {
+  background: linear-gradient(to bottom, #ff82ad, #ec4981);
+  box-shadow: 0 10rpx 0 #c2295d, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+.btn-pink.btn-hover {
+  box-shadow: 0 4rpx 0 #c2295d, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+
+/* 蓝色按钮 */
+.btn-blue {
+  background: linear-gradient(to bottom, #69b9ff, #388ff0);
+  box-shadow: 0 10rpx 0 #216ac2, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+.btn-blue.btn-hover {
+  box-shadow: 0 4rpx 0 #216ac2, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+
+/* 紫色按钮 */
+.btn-purple {
+  background: linear-gradient(to bottom, #c685ff, #9b4cf0);
+  box-shadow: 0 10rpx 0 #782bc4, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+.btn-purple.btn-hover {
+  box-shadow: 0 4rpx 0 #782bc4, inset 0 4rpx 0 rgba(255,255,255,0.4);
+}
+
+/* 方形图标按钮 (用于游戏页底部) */
+.btn-square {
+  width: 140rpx;
+  height: 140rpx;
+  flex-direction: column;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  padding: 0;
+  margin: 0;
+}
+.btn-square image {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 弹窗遮罩 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 192, 211, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 弹窗内容区 */
+.modal-content {
+  width: 85%;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 40rpx;
+  box-shadow: 0 20rpx 60rpx rgba(255, 156, 189, 0.5);
+  border: 6rpx solid #ffd5e5;
+  transform: scale(0.8);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.modal-mask.show .modal-content {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 60rpx;
+  height: 60rpx;
+  background: #ffe3ec;
+  color: #ec4981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 36rpx;
+}
+
+/* 隐藏 */
+[hidden] {
+  display: none !important;
+}

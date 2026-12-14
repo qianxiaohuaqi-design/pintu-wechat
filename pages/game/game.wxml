@@ -1,0 +1,94 @@
+<image class="global-bg" src="/images/register/hd_bg.png" mode="aspectFill"></image>
+
+<view class="container">
+  <!-- Top nav removed -->
+
+  <view class="battle-bar" wx:if="{{mode === 'battle'}}">
+    <view class="player-side host-side">
+      <image class="battle-avatar" src="{{host.avatarUrl}}"></image>
+      <view class="progress-wrap">
+        <view class="progress-fill host-fill" style="width: {{(host.progress / totalTiles) * 100}}%"></view>
+      </view>
+    </view>
+    <view class="vs-text">VS</view>
+    <view class="player-side guest-side">
+      <view class="progress-wrap">
+        <view class="progress-fill guest-fill" style="width: {{(guest.progress / totalTiles) * 100}}%"></view>
+      </view>
+      <image class="battle-avatar" src="{{guest.avatarUrl}}"></image>
+    </view>
+  </view>
+
+  <view class="info-bar" wx:if="{{mode !== 'battle'}}">
+    <view class="info-box">
+      <view class="label">🐾 步数</view>
+      <view class="value">{{steps}}</view>
+    </view>
+    <view class="info-box">
+      <view class="label">⏱ 时间</view>
+      <view class="value">{{timeStr}}</view>
+    </view>
+    <view class="info-box">
+      <view class="label">👑 难度</view>
+      <view class="value">{{difficulty}}x{{difficulty}}</view>
+    </view>
+  </view>
+
+  <view class="board-container panel">
+    <view class="board" style="grid-template-columns: repeat({{difficulty}}, 1fr); grid-template-rows: repeat({{difficulty}}, 1fr);"
+          catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
+      <view class="tile {{item === null ? 'blank' : ''}} {{hintIdx === index ? 'hint-flash' : ''}}" 
+            wx:for="{{board}}" wx:key="index"
+            style="background-image: {{item !== null ? 'url(' + imageUrl + ')' : 'none'}}; background-position: {{item !== null ? positions[item] : '0 0'}}; background-size: {{difficulty * 100}}% {{difficulty * 100}}%;">
+      </view>
+    </view>
+    <!-- Full Image Preview -->
+    <image class="full-preview" src="{{imageUrl}}" mode="scaleToFill" wx:if="{{previewMode}}"></image>
+  </view>
+
+  <!-- 休闲模式按钮 -->
+  <view class="toolbar" wx:if="{{mode !== 'challenge'}}">
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/btn_1.png" mode="widthFix" bindtap="goBack"></image>
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/btn_2.png" mode="widthFix" bindtap="restartGame"></image>
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/btn_3.png" mode="widthFix" bindtouchstart="startPreview" bindtouchend="stopPreview"></image>
+    <image class="full-btn-img {{isHintActive ? 'hint-active-filter' : ''}}" hover-class="img-hover" src="../../images/UI2/btn_4.png" mode="widthFix" bindtap="useHint"></image>
+  </view>
+
+  <!-- 挑战模式按钮 -->
+  <view class="toolbar" wx:if="{{mode === 'challenge'}}">
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/cbtn_1.png" mode="widthFix" bindtap="goBack"></image>
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/cbtn_2.png" mode="widthFix" bindtap="restartGame"></image>
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/cbtn_3.png" mode="widthFix" bindtouchstart="startPreview" bindtouchend="stopPreview"></image>
+    <image class="full-btn-img" hover-class="img-hover" src="../../images/UI2/cbtn_4.png" mode="widthFix" bindtap="goLeaderboard"></image>
+  </view>
+</view>
+
+<!-- Victory Modal -->
+<view class="modal-mask {{showVictory ? 'show' : ''}}">
+  <view class="modal-content victory-content">
+    <view class="victory-title">🎉 挑战成功! 🎉</view>
+    
+    <view class="victory-stats">
+      <view class="stat-row">
+        <text class="label">耗时：</text>
+        <text class="value">{{timeStr}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="label">步数：</text>
+        <text class="value">{{steps}}</text>
+      </view>
+    </view>
+
+    <view class="modal-actions-column">
+      <button class="btn-green" hover-class="btn-hover" bindtap="onShowPoster">📸 炫耀一下</button>
+    </view>
+    <view class="modal-actions">
+      <button class="btn-pink {{mode === 'challenge' ? 'btn-half' : ''}}" hover-class="btn-hover" bindtap="restartGame" wx:if="{{mode !== 'battle'}}">再来一局</button>
+      <button class="btn-pink" hover-class="btn-hover" bindtap="goBack" wx:if="{{mode === 'battle'}}">返回对战大厅</button>
+      <button class="btn-blue btn-half" hover-class="btn-hover" bindtap="goLeaderboard" wx:if="{{mode === 'challenge'}}">查看排行</button>
+    </view>
+  </view>
+</view>
+
+<!-- 海报生成组件 -->
+<share-poster visible="{{posterVisible}}" posterData="{{posterData}}" />

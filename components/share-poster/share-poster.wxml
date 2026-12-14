@@ -1,0 +1,19 @@
+<view class="poster-mask" wx:if="{{visible}}" bindtap="onClose">
+  <view class="poster-container" catchtap="onCatch">
+    <!-- 这里的 canvas 是离屏渲染用的，通过 wx:if 控制只在需要时出现 -->
+    <canvas type="2d" id="posterCanvas" class="poster-canvas"></canvas>
+    
+    <view class="poster-actions" wx:if="{{posterImagePath}}">
+      <image class="poster-preview" src="{{posterImagePath}}" mode="aspectFit"></image>
+      <view class="btn-group">
+        <button class="btn-save" bindtap="onSaveImage">保存到相册</button>
+        <button class="btn-share" open-type="share">转发给好友</button>
+      </view>
+    </view>
+    
+    <view class="loading-tips" wx:else>
+      <view class="loading-spinner"></view>
+      <text>正在生成绝美海报...</text>
+    </view>
+  </view>
+</view>

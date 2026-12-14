@@ -1,0 +1,82 @@
+.poster-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.poster-container {
+  width: 600rpx;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 画布实际不在屏幕上显示，我们把它移出屏幕或者隐藏，用生成的 image 显示 */
+.poster-canvas {
+  width: 300px;
+  height: 400px;
+  position: absolute;
+  left: -9999px; 
+}
+
+.poster-preview {
+  width: 500rpx;
+  height: 666rpx; /* 300x400 ratio */
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.5);
+  margin-bottom: 40rpx;
+  background: #fff;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  width: 500rpx;
+}
+
+.btn-save, .btn-share {
+  width: 230rpx !important;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  padding: 0;
+  margin: 0;
+  color: white;
+  text-align: center;
+  box-shadow: 0 6rpx 0 rgba(0,0,0,0.2);
+}
+
+.btn-save {
+  background: linear-gradient(180deg, #ff9ebf, #ff6b9d);
+}
+
+.btn-share {
+  background: linear-gradient(180deg, #6fdc6f, #4CAF50);
+}
+
+.loading-tips {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
